@@ -1,0 +1,108 @@
+body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 20px;
+    color: #172b43;
+}
+
+h1 {
+    font-size: 1.6em;
+}
+
+h2 {
+    font-size: 1.2em;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+input[type="text"] {
+    padding: 6px 8px;
+    border: 1px solid #aab8c5;
+    border-radius: 4px;
+    width: 60%;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 6px 12px;
+    border: 1px solid #aab8c5;
+    border-radius: 4px;
+    background-color: #ffffff;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #eef3f8;
+}
+
+#submit-btn {
+    background-color: #1f6fe0;
+    border-color: #1f6fe0;
+    color: #ffffff;
+}
+
+#submit-btn:hover {
+    background-color: #1a5fbe;
+}
+
+#filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.filter-btn.active {
+    background-color: #1f6fe0;
+    border-color: #1f6fe0;
+    color: #ffffff;
+}
+
+#reading-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#reading-list li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid #d7dee6;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+#reading-list li .title {
+    flex-grow: 1;
+}
+
+#reading-list li.read .title {
+    text-decoration: line-through;
+    color: #7b8794;
+}
+
+.status-badge {
+    font-size: 0.85em;
+    padding: 2px 8px;
+    border-radius: 10px;
+    border: 1px solid #d7dee6;
+    white-space: nowrap;
+}
+
+#reading-list li.read .status-badge {
+    background-color: #e2f0e4;
+    border-color: #b6d4bc;
+}
+
+.error {
+    color: #c0392b;
+}
+
+.hidden {
+    display: none;
+}
