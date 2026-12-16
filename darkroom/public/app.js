@@ -190,7 +190,7 @@ function renderPresets(presets) {
     button.type = 'button';
     button.className = 'preset';
     button.title = preset.tag;
-    button.setAttribute('aria-pressed', String(preset.id === model.preset?.id));
+    button.setAttribute('aria-pressed', String(preset.id === (model.preset?.id ?? 'clear')));
     const swatch = document.createElement('i');
     swatch.style.backgroundColor = preset.color;
     swatch.setAttribute('aria-hidden', 'true');
@@ -341,7 +341,7 @@ byId('download').addEventListener('click', () => {
     link.download = 'photo-strip.png';
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    byId('print-message').textContent = 'Фотополоска скачана.';
+    byId('print-message').textContent = 'PNG передан браузеру для скачивания.';
   }, 'image/png');
 });
 
