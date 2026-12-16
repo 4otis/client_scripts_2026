@@ -1,0 +1,6 @@
+[
+  {"id":"warm","name":"Тёплый свет","tag":"Цветная плёнка","filter":"sepia(0.23) saturate(0.87) contrast(1.05)","color":"#b77f61"},
+  {"id":"mono","name":"Серебро","tag":"Чёрно-белая","filter":"grayscale(1) contrast(1.18)","color":"#747874"},
+  {"id":"faded","name":"Выцветшая","tag":"Мягкие цвета","filter":"saturate(0.66) contrast(0.86) brightness(1.08)","color":"#839180"},
+  {"id":"clear","name":"Без фильтра","tag":"Исходные цвета","filter":"none","color":"#bbaa93"}
+]

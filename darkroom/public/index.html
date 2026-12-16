@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Соберите и распечатайте фотополоску из трёх снимков">
+  <title>Проявочная — фотополоски</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="wordmark" href="./"><span class="mark" aria-hidden="true"><i></i></span> Проявочная</a>
+      <div class="save-state" id="save-state" role="status">Открываем черновик…</div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <h1>Фотополоска</h1>
+        <p>Три снимка, одна полоска на память.</p>
+      </div>
+      <button id="samples" type="button" class="outline">Загрузить пример</button>
+    </section>
+    <div class="studio">
+      <div class="side">
+        <section class="panel" aria-labelledby="frame-title">
+          <div class="panel-heading">
+            <h2 id="frame-title">Кадры</h2>
+            <span id="frame-count">0 / 3</span>
+          </div>
+          <div id="drop-zone" class="drop-zone">
+            <button type="button" id="pick" class="upload"><span aria-hidden="true">＋</span> Добавить фото</button>
+            <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <p class="hint">Перетащите сюда JPG, PNG или WebP до 15 МБ.</p>
+          </div>
+          <ol id="frames" class="frame-list" aria-label="Порядок кадров"></ol>
+          <p id="photo-message" class="feedback" role="status" hidden></p>
+        </section>
+        <section class="panel" aria-labelledby="finish-title">
+          <div class="panel-heading"><h2 id="finish-title">Оформление</h2></div>
+          <fieldset>
+            <legend>Бумага</legend>
+            <div class="paper-choice">
+              <label><input type="radio" name="paper" value="cream" checked><span><i class="cream"></i> Кремовая</span></label>
+              <label><input type="radio" name="paper" value="white"><span><i class="white"></i> Белая</span></label>
+              <label><input type="radio" name="paper" value="black"><span><i class="black"></i> Чёрная</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Плёнка</legend>
+            <input type="search" id="preset-search" placeholder="Поиск по плёнкам" aria-label="Поиск по плёнкам">
+            <p id="preset-message" class="hint" role="status"></p>
+            <button id="retry" class="outline" type="button" hidden>Повторить запрос</button>
+            <div id="presets" class="preset-list"></div>
+          </fieldset>
+          <label for="caption" class="caption-label">Подпись</label>
+          <input type="text" id="caption" placeholder="Например, воскресенье" aria-describedby="caption-hint caption-error">
+          <p id="caption-hint" class="hint">До 42 символов.</p>
+          <p id="caption-error" class="feedback" role="alert" hidden>Подпись длиннее 42 символов.</p>
+        </section>
+      </div>
+      <section class="board" aria-labelledby="board-title">
+        <div class="board-header">
+          <h2 id="board-title">Предпросмотр</h2>
+          <span>720 × 1800 px</span>
+        </div>
+        <div class="mat">
+          <div class="tape" aria-hidden="true"></div>
+          <canvas id="strip" width="720" height="1800" aria-label="Предпросмотр фотополоски"></canvas>
+        </div>
+        <div class="board-footer">
+          <p id="print-message" role="status">Добавьте три фото для печати.</p>
+          <button type="button" id="download" class="print" disabled>Скачать PNG <span aria-hidden="true">↓</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <noscript>Для работы «Проявочной» включите JavaScript.</noscript>
+</body>
+</html>
