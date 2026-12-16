@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Каталог книг и личный список чтения">
+  <title>Читальный зал — каталог книг</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="#catalog">
+        <span class="brand-icon" aria-hidden="true">▥</span>
+        <span>Читальный зал</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a id="catalog-link" href="#catalog">Каталог</a>
+        <a id="shelf-link" href="#shelf">Моя полка <span id="shelf-count" class="count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Следующая книга</h1>
+        <p id="page-intro">Откройте для себя новую историю и сохраните её на личной полке.</p>
+        <a id="browse-link" class="primary" href="#catalog">Перейти в каталог</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="section-title">
+      <h2 id="section-title">Каталог</h2>
+      <form class="filters" id="filters" role="search" novalidate>
+        <div class="field search-field">
+          <label for="query">Поиск по названию или автору</label>
+          <div class="search-box">
+            <input id="query" type="search" placeholder="Например, Агата Кристи" autocomplete="off" aria-describedby="search-error">
+            <button type="submit" class="primary">Найти</button>
+          </div>
+          <p id="search-error" class="error" role="alert" hidden></p>
+        </div>
+        <div class="field" id="genre-field">
+          <label for="genre">Жанр</label>
+          <select id="genre">
+            <option value="">Все жанры</option>
+            <option>Классика</option><option>Фантастика</option><option>Проза</option><option>Детектив</option>
+          </select>
+        </div>
+        <div class="field" id="status-field" hidden>
+          <label for="status-filter">Статус</label>
+          <select id="status-filter">
+            <option value="">Все статусы</option>
+            <option value="planned">В планах</option>
+            <option value="reading">Читаю</option>
+            <option value="finished">Прочитано</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Сортировка</label>
+          <select id="sort">
+            <option value="recommended">По умолчанию</option>
+            <option value="title">По названию</option>
+            <option value="newest">Сначала новые</option>
+          </select>
+        </div>
+      </form>
+
+      <div class="result-bar">
+        <p id="results" role="status"></p>
+        <button id="reset" type="button" class="text-button" hidden>Сбросить фильтры</button>
+      </div>
+      <div id="state" class="state" hidden>
+        <p id="state-message"></p>
+        <button id="retry" type="button" class="secondary" hidden>Повторить запрос</button>
+        <a id="empty-browse" class="secondary" href="#catalog" hidden>Открыть каталог</a>
+      </div>
+      <div id="books" class="book-grid"></div>
+    </section>
+  </main>
+
+  <dialog id="details" aria-labelledby="detail-title">
+    <button class="close" id="close" type="button" aria-label="Закрыть карточку">×</button>
+    <div class="detail-layout">
+      <div id="detail-cover"></div>
+      <div>
+        <p class="card-genre" id="detail-meta"></p>
+        <h2 id="detail-title"></h2>
+        <p class="author" id="detail-author"></p>
+        <p id="detail-description"></p>
+      </div>
+    </div>
+    <button id="add-book" class="primary" type="button">Добавить на полку</button>
+    <form id="reading-form" novalidate hidden>
+      <label for="reading-status">Статус чтения</label>
+      <select id="reading-status">
+        <option value="planned">В планах</option>
+        <option value="reading">Читаю</option>
+        <option value="finished">Прочитано</option>
+      </select>
+      <label for="reading-note">Моя заметка</label>
+      <textarea id="reading-note" rows="3" placeholder="Что хочется запомнить?" aria-describedby="note-hint note-error"></textarea>
+      <p id="note-hint" class="hint">До 250 символов. Можно оставить пустой.</p>
+      <p id="note-error" class="error" role="alert" hidden></p>
+      <div class="detail-actions">
+        <button class="primary" type="submit">Сохранить</button>
+        <button class="text-button danger" id="remove-book" type="button">Убрать с полки</button>
+      </div>
+    </form>
+    <p id="detail-message" class="hint" role="status"></p>
+  </dialog>
+
+  <footer class="shell site-footer">Читальный зал <span>Личный список чтения</span></footer>
+  <p class="sr-only" id="announcement" role="status"></p>
+  <noscript>Для работы приложения включите JavaScript.</noscript>
+</body>
+</html>
