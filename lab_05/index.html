@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 5 — Каталог товаров</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Каталог товаров</h1>
+        <p>Поиск, фильтрация и сортировка каталога</p>
+    </header>
+
+    <main>
+        <section class="controls" aria-label="Параметры каталога">
+            <div class="control search-control">
+                <label for="search-input">Поиск по названию</label>
+                <input type="search" id="search-input" placeholder="Например, ноутбук" autocomplete="off">
+            </div>
+
+            <div class="control">
+                <label for="category-select">Категория</label>
+                <select id="category-select">
+                    <option value="all">Все</option>
+                </select>
+            </div>
+
+            <div class="control">
+                <label for="sort-select">Сортировка по цене</label>
+                <select id="sort-select">
+                    <option value="none">Без сортировки</option>
+                    <option value="asc">По возрастанию</option>
+                    <option value="desc">По убыванию</option>
+                </select>
+            </div>
+
+            <button type="button" id="reset-btn">Сбросить</button>
+        </section>
+
+        <section aria-labelledby="catalog-heading">
+            <div class="catalog-summary">
+                <h2 id="catalog-heading">Товары</h2>
+                <output id="results-count" aria-live="polite"></output>
+            </div>
+            <div id="product-list" class="product-list"></div>
+            <p id="empty-message" class="empty-message" hidden>Товары не найдены</p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #1e2b38;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+h1 {
+    color: #233f5c;
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.25rem;
+}
+
+section {
+    margin-top: 24px;
+}
+
+form,
+.comment-card {
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d8e0e8;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(30, 43, 56, 0.05);
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+textarea,
+button {
+    font: inherit;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #acb9c6;
+    border-radius: 6px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible {
+    outline: 3px solid rgba(36, 105, 166, 0.2);
+    border-color: #2469a6;
+}
+
+[aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
+button {
+    padding: 9px 18px;
+    border: 1px solid #2469a6;
+    border-radius: 6px;
+    background: #2469a6;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d578a;
+}
+
+.error {
+    min-height: 1.2em;
+    margin: 5px 0 0;
+    color: #b3261e;
+    font-size: 0.9rem;
+}
+
+.status {
+    display: inline-block;
+    margin: 0 0 0 12px;
+    color: #286b3b;
+}
+
+.comments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+}
+
+#comments-count {
+    color: #596b7c;
+}
+
+.comment-card {
+    margin-bottom: 12px;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.comment-author {
+    overflow-wrap: anywhere;
+}
+
+.comment-header time {
+    flex-shrink: 0;
+    color: #596b7c;
+    font-size: 0.85rem;
+}
+
+.comment-text {
+    margin: 0 0 16px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.delete-btn {
+    padding: 6px 12px;
+    background: #ffffff;
+    border-color: #b3261e;
+    color: #b3261e;
+}
+
+.delete-btn:hover {
+    background: #fff1f0;
+}
+
+@media (max-width: 520px) {
+    .comments-header,
+    .comment-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .status {
+        display: block;
+        margin: 10px 0 0;
+    }
+}
